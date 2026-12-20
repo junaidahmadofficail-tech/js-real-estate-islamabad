@@ -653,6 +653,56 @@
     }
     .ceo-copy p { max-width: 590px; margin: 0; color: var(--muted); }
     .ceo-name { color: var(--navy) !important; font-weight: 800; }
+    .about-section { padding-block: 76px; background: #fff; }
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+      gap: 38px;
+      align-items: start;
+    }
+    .about-layout h2 {
+      margin: 0;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+    .about-copy p { margin: 0 0 15px; color: var(--muted); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .about-list li {
+      padding: 14px;
+      color: var(--ink);
+      background: #f7f8f8;
+      border-left: 3px solid var(--gold);
+      border-radius: 7px;
+      font-size: .88rem;
+    }
+    .about-list strong { display: block; color: var(--navy); margin-bottom: 3px; }
+    .inventory-admin {
+      margin-top: 26px;
+      padding: 18px;
+      background: #f7f8f8;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .inventory-admin[hidden] { display: none; }
+    .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .inventory-card { overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 5px 18px rgb(16 42 67 / 4%); }
+    .inventory-card img { width: 100%; height: 210px; display: block; object-fit: cover; background: #e8edef; }
+    .inventory-card-body { padding: 17px; }
+    .inventory-card h3 { margin: 0 0 6px; color: var(--navy); font-size: 1.02rem; }
+    .inventory-card p { margin: 5px 0; color: var(--muted); font-size: .84rem; }
+    .inventory-card .inventory-price { color: var(--navy); font-size: 1.08rem; font-weight: 800; }
+    .inventory-empty { grid-column: 1 / -1; padding: 30px; color: var(--muted); background: #fff; border: 1px dashed #cbd4dc; border-radius: 10px; text-align: center; }
     .contact-inner {
       display: flex;
       align-items: center;
@@ -703,6 +753,8 @@
       .map-layout { grid-template-columns: 1fr; }
       .map-frame-wrap, .map-frame { min-height: 320px; }
       .portal-card { grid-template-columns: 1fr; }
+      .about-layout { grid-template-columns: 1fr; }
+      .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 600px) {
       .wrap { width: min(100% - 30px, 1160px); }
@@ -729,6 +781,9 @@
       .portal-section { padding-block: 50px; }
       .portal-intro, .portal-content { padding: 23px 20px; }
       .portal-form-grid { grid-template-columns: 1fr; }
+      .about-layout { gap: 22px; }
+      .about-list { grid-template-columns: 1fr; }
+      .inventory-grid { grid-template-columns: 1fr; }
       .services-section { padding-block: 55px; }
       .contact-inner { align-items: flex-start; flex-direction: column; }
       .contact-cta { text-align: left; }
@@ -759,6 +814,8 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#listings">Properties</a>
+        <a href="#inventory-listings">Inventory</a>
+        <a href="#about">About us</a>
         <a class="nav-account" href="#client-portal">Client login</a>
         <a href="#services">Services</a>
         <a class="nav-contact" href="#contact">Get in touch</a>
@@ -982,6 +1039,51 @@
                 <h3 id="requestsHeading">Your enquiries</h3>
                 <div class="request-list" id="requestList"></div>
               </div>
+              <div class="inventory-admin" id="inventoryAdmin" hidden>
+                <h3>Upload property inventory</h3>
+                <form id="inventoryForm" enctype="multipart/form-data">
+                  <div class="portal-form-grid">
+                    <div class="portal-field">
+                      <label for="inventoryTitle">Property title</label>
+                      <input id="inventoryTitle" required maxlength="180">
+                    </div>
+                    <div class="portal-field">
+                      <label for="inventoryPurpose">Purpose</label>
+                      <select id="inventoryPurpose" required>
+                        <option value="Rent">For Rent</option>
+                        <option value="Sale">For Sale</option>
+                      </select>
+                    </div>
+                    <div class="portal-field">
+                      <label for="inventoryType">Property type</label>
+                      <select id="inventoryType" required>
+                        <option value="House">House / portion</option>
+                        <option value="Flat">Flat / apartment</option>
+                        <option value="Plot">Plot</option>
+                      </select>
+                    </div>
+                    <div class="portal-field">
+                      <label for="inventorySector">Sector / project</label>
+                      <input id="inventorySector" required maxlength="160" placeholder="I-14/4 or Faisal Town">
+                    </div>
+                    <div class="portal-field">
+                      <label for="inventoryPrice">Price</label>
+                      <input id="inventoryPrice" required maxlength="80" placeholder="PKR 45,000 / month">
+                    </div>
+                    <div class="portal-field">
+                      <label for="inventorySpecs">Details / specifications</label>
+                      <input id="inventorySpecs" required maxlength="500" placeholder="2 beds · 2 baths · 5 Marla">
+                    </div>
+                    <div class="portal-field portal-field-full">
+                      <label for="inventoryImage">Property photos</label>
+                      <input id="inventoryImage" type="file" accept="image/jpeg,image/png,image/webp" required>
+                    </div>
+                  </div>
+                  <div class="portal-form-actions">
+                    <button class="button button-primary" type="submit">Upload inventory</button>
+                  </div>
+                </form>
+              </div>
             </div>
           </div>
         </div>
@@ -1055,6 +1157,19 @@
       <div class="property-grid" id="propertyGrid" aria-live="polite"></div>
     </section>
 
+    <section class="section wrap" id="inventory-listings" aria-labelledby="inventory-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Latest inventory</p>
+          <h2 id="inventory-title">Recently uploaded properties.</h2>
+          <p>Current listings uploaded by our authorized property team.</p>
+        </div>
+      </div>
+      <div class="inventory-grid" id="inventoryGrid" aria-live="polite">
+        <p class="inventory-empty">Inventory is available once the Supabase database is connected.</p>
+      </div>
+    </section>
+
     <section class="services-section" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-heading">
@@ -1095,6 +1210,27 @@
             <p class="ceo-name">Junaid Ahmad Burki · CEO, JS Real Estate &amp; Marketing</p>
             <p>Local market knowledge for buyers, tenants, landlords, and investors across Islamabad's major CDA sectors.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div>
+          <p class="section-kicker">About us</p>
+          <h2 id="about-title">Junaid Ahmed</h2>
+        </div>
+        <div class="about-copy">
+          <p>Hailing from the Pashtun community with roots in a suburban area of Peshawar, Junaid Ahmed has built a trusted name in Islamabad’s real estate and legal documentation sectors through hard work, integrity, and a steadfast commitment to his goals.</p>
+          <p>His journey began from a humble office base. The early days were filled with challenges, yet continuous struggle, a deep understanding of market dynamics, and a determination to earn client trust kept him moving forward. Over time, he successfully handled high-rise buildings, residential and commercial properties, and complex transactions.</p>
+          <p>Today, Alhamdulillah, he is the owner of two prominent business ventures:</p>
+          <ul class="about-list">
+            <li><strong>JS Real Estate &amp; Marketing</strong>Property sales, purchases, rentals, marketing, and investment consultancy.</li>
+            <li><strong>Burki Stamp Farosh</strong>Tenancy agreements, contracts, stamp papers, and legal documentation services.</li>
+          </ul>
+          <p>Our office is currently at I-14/4, Main Rohi Chowk, Islamabad, providing transparent and prompt services to local and overseas clients.</p>
+          <p>We regularly assist clients across I-14, I-15, I-16, I-16/3, PHA Apartments—including Flat 44, Floor 7, Block 17—Blue Area and high-rise zones, Faisal Town, Faisal Hills, Faisal Town Phase 2, Amin Housing, and Top City.</p>
+          <p>Whether you are buying your first home, investing in a commercial unit, or completing tenancy and stamp paper documentation, Junaid Ahmed and our team provide clear guidance, accurate information, and complete peace of mind.</p>
         </div>
       </div>
     </section>
@@ -1202,6 +1338,9 @@
     const clientDashboard = document.getElementById("clientDashboard");
     const requestList = document.getElementById("requestList");
     const requestSector = document.getElementById("requestSector");
+    const inventoryGrid = document.getElementById("inventoryGrid");
+    const inventoryAdmin = document.getElementById("inventoryAdmin");
+    const inventoryForm = document.getElementById("inventoryForm");
     let supabaseClient = null;
     let activeUser = null;
     let activeProfile = null;
@@ -1233,6 +1372,46 @@
 
     function formatRequestDate(value) {
       return new Intl.DateTimeFormat("en-PK", { dateStyle: "medium" }).format(new Date(value));
+    }
+
+    function renderInventory(items) {
+      inventoryGrid.replaceChildren();
+      if (!items || items.length === 0) {
+        inventoryGrid.append(createElement("p", "inventory-empty", "No property inventory has been uploaded yet."));
+        return;
+      }
+
+      for (const item of items) {
+        const card = createElement("article", "inventory-card");
+        const image = document.createElement("img");
+        image.src = item.image_url || "";
+        image.alt = item.title;
+        image.loading = "lazy";
+        image.decoding = "async";
+        const body = createElement("div", "inventory-card-body");
+        body.append(
+          createElement("p", "inventory-price", item.price),
+          createElement("h3", "", item.title),
+          createElement("p", "", `${item.sector} · For ${item.purpose}`),
+          createElement("p", "", item.specs)
+        );
+        card.append(image, body);
+        inventoryGrid.append(card);
+      }
+    }
+
+    async function loadPublicInventory() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient
+        .from("property_inventory")
+        .select("id,title,purpose,property_type,sector,price,specs,image_url,created_at")
+        .eq("is_active", true)
+        .order("created_at", { ascending: false });
+      if (error) {
+        inventoryGrid.replaceChildren(createElement("p", "inventory-empty", "Property inventory could not be loaded."));
+        return;
+      }
+      renderInventory(data);
     }
 
     function renderRequestItems(requests) {
@@ -1317,6 +1496,7 @@
         activeProfile = null;
         authPanel.hidden = false;
         clientDashboard.hidden = true;
+        inventoryAdmin.hidden = true;
         document.getElementById("requestsHeading").textContent = "Your enquiries";
         return;
       }
@@ -1334,6 +1514,7 @@
       activeProfile = profile;
       authPanel.hidden = true;
       clientDashboard.hidden = false;
+      inventoryAdmin.hidden = profile.role !== "admin";
       document.getElementById("welcomeMessage").textContent = `Welcome, ${profile.full_name}`;
       document.getElementById("accountRole").textContent = profile.role === "admin" ? "Administrator · All client enquiries" : "Client account";
       document.getElementById("requestsHeading").textContent = profile.role === "admin" ? "All client enquiries" : "Your enquiries";
@@ -1341,7 +1522,7 @@
       await loadClientRequests();
     }
 
-    function initializeClientPortal() {
+    async function initializeClientPortal() {
       const config = window.SUPABASE_CONFIG;
       if (!window.supabase?.createClient || !config?.url || !config?.anonKey) {
         authPanel.querySelectorAll('button[type="submit"]').forEach((button) => {
@@ -1439,6 +1620,68 @@
         setPortalStatus("Your requirement has been submitted.", "success");
         await loadClientRequests();
       });
+
+      inventoryForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (activeProfile?.role !== "admin") {
+          setPortalStatus("Only authorized administrators can upload property inventory.", "error");
+          return;
+        }
+
+        const submitButton = inventoryForm.querySelector('[type="submit"]');
+        const file = document.getElementById("inventoryImage").files[0];
+        if (!file) {
+          setPortalStatus("Choose a property image.", "error");
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          setPortalStatus("Property image must be 5 MB or smaller.", "error");
+          return;
+        }
+
+        submitButton.disabled = true;
+        setPortalStatus("Uploading property inventory…");
+        const extension = file.name.split(".").pop()?.toLowerCase() || "jpg";
+        const objectId = typeof crypto.randomUUID === "function" ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+        const imagePath = `${activeUser.id}/${objectId}.${extension}`;
+        const { error: uploadError } = await supabaseClient.storage
+          .from("property-inventory")
+          .upload(imagePath, file, { cacheControl: "3600", upsert: false });
+        if (uploadError) {
+          submitButton.disabled = false;
+          setPortalStatus(`Image upload failed: ${uploadError.message}`, "error");
+          return;
+        }
+
+        const { data: publicUrl } = supabaseClient.storage
+          .from("property-inventory")
+          .getPublicUrl(imagePath);
+        const { error: insertError } = await supabaseClient
+          .from("property_inventory")
+          .insert({
+            title: document.getElementById("inventoryTitle").value.trim(),
+            purpose: document.getElementById("inventoryPurpose").value,
+            property_type: document.getElementById("inventoryType").value,
+            sector: document.getElementById("inventorySector").value.trim(),
+            price: document.getElementById("inventoryPrice").value.trim(),
+            specs: document.getElementById("inventorySpecs").value.trim(),
+            image_path: imagePath,
+            image_url: publicUrl.publicUrl,
+            created_by: activeUser.id
+          });
+        submitButton.disabled = false;
+        if (insertError) {
+          await supabaseClient.storage.from("property-inventory").remove([imagePath]);
+          setPortalStatus(`Inventory upload failed: ${insertError.message}`, "error");
+          return;
+        }
+
+        inventoryForm.reset();
+        setPortalStatus("Property inventory uploaded successfully.", "success");
+        await loadPublicInventory();
+      });
+
+      await loadPublicInventory();
 
       supabaseClient.auth.onAuthStateChange((_event, session) => {
         window.setTimeout(() => {

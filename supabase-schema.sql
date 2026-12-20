@@ -91,3 +91,80 @@ grant execute on function public.is_client_portal_admin() to authenticated;
 
 -- After the first account is created, promote its UUID to admin in the SQL editor:
 -- update public.profiles set role = 'admin' where id = 'AUTH_USER_UUID';
+
+create table if not exists public.property_inventory (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 1 and 180),
+  purpose text not null check (purpose in ('Rent', 'Sale')),
+  property_type text not null check (property_type in ('House', 'Flat', 'Plot')),
+  sector text not null check (char_length(sector) between 1 and 160),
+  price text not null check (char_length(price) between 1 and 80),
+  specs text not null check (char_length(specs) between 1 and 500),
+  image_path text not null,
+  image_url text,
+  is_active boolean not null default true,
+  created_by uuid references public.profiles (id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.property_inventory enable row level security;
+
+drop policy if exists "Anyone can read active property inventory" on public.property_inventory;
+create policy "Anyone can read active property inventory"
+  on public.property_inventory for select
+  using (is_active = true);
+
+drop policy if exists "Admins can manage property inventory" on public.property_inventory;
+create policy "Admins can manage property inventory"
+  on public.property_inventory for all to authenticated
+  using ((select public.is_client_portal_admin()))
+  with check ((select public.is_client_portal_admin()));
+
+grant select on public.property_inventory to anon, authenticated;
+grant insert, update, delete on public.property_inventory to authenticated;
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'property-inventory',
+  'property-inventory',
+  true,
+  5242880,
+  array['image/jpeg', 'image/png', 'image/webp']
+)
+on conflict (id) do update set
+  public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Anyone can view inventory images" on storage.objects;
+create policy "Anyone can view inventory images"
+  on storage.objects for select
+  using (bucket_id = 'property-inventory');
+
+drop policy if exists "Admins can upload inventory images" on storage.objects;
+create policy "Admins can upload inventory images"
+  on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'property-inventory'
+    and (select public.is_client_portal_admin())
+  );
+
+drop policy if exists "Admins can update inventory images" on storage.objects;
+create policy "Admins can update inventory images"
+  on storage.objects for update to authenticated
+  using (
+    bucket_id = 'property-inventory'
+    and (select public.is_client_portal_admin())
+  )
+  with check (
+    bucket_id = 'property-inventory'
+    and (select public.is_client_portal_admin())
+  );
+
+drop policy if exists "Admins can delete inventory images" on storage.objects;
+create policy "Admins can delete inventory images"
+  on storage.objects for delete to authenticated
+  using (
+    bucket_id = 'property-inventory'
+    and (select public.is_client_portal_admin())
+  );
