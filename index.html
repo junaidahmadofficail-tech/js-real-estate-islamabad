@@ -102,6 +102,14 @@
       border-radius: 999px;
     }
     .nav-account { padding: 9px 14px; color: var(--gold) !important; }
+    .nav-post-ad {
+      padding: 10px 15px;
+      color: #fff !important;
+      background: #438b37;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+    .nav-post-ad:hover { background: #36762d; }
 
     .market-strip {
       color: #dce5eb;
@@ -121,20 +129,19 @@
     .hero {
       position: relative;
       overflow: hidden;
+      margin: 14px 1.5% 0;
       color: var(--white);
+      border-radius: 12px;
       background:
-        linear-gradient(90deg, rgb(8 38 32 / 96%) 0%, rgb(8 38 32 / 84%) 50%, rgb(8 38 32 / 42%) 100%),
-        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 55% / cover no-repeat;
+        linear-gradient(90deg, rgb(8 38 32 / 77%) 0%, rgb(8 38 32 / 52%) 48%, rgb(8 38 32 / 22%) 100%),
+        url("assets/family-home-illustration.svg") center 52% / cover no-repeat;
     }
-    .hero-inner { position: relative; z-index: 1; padding-block: clamp(48px, 6vw, 78px) 60px; }
+    .hero-inner { position: relative; z-index: 1; padding-block: clamp(48px, 6vw, 76px) 48px; }
     .hero-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr);
-      align-items: center;
-      gap: clamp(28px, 5vw, 72px);
-      margin-bottom: 32px;
+      display: block;
+      margin: 0 auto 25px;
     }
-    .hero-copy-block { max-width: 700px; }
+    .hero-copy-block { max-width: 860px; margin-inline: auto; text-align: center; }
     .hero-portrait {
       position: relative;
       width: min(100%, 390px);
@@ -147,6 +154,7 @@
       border-radius: 190px 190px 16px 16px;
       box-shadow: 0 28px 65px rgb(0 0 0 / 35%);
     }
+    .hero-portrait { display: none; }
     .hero-portrait::after {
       position: absolute;
       inset: 45% 0 0;
@@ -189,7 +197,8 @@
     }
     .eyebrow::before { width: 25px; height: 1px; background: var(--gold); content: ""; }
     .hero h1 {
-      max-width: 720px;
+      max-width: 860px;
+      margin-inline: auto;
       margin: 0;
       font-family: "Montserrat", "Segoe UI", sans-serif;
       font-size: clamp(2.5rem, 6vw, 4.65rem);
@@ -198,16 +207,20 @@
       line-height: 1.08;
     }
     .hero-copy {
-      max-width: 570px;
-      margin: 20px 0 30px;
+      max-width: 650px;
+      margin: 16px auto 22px;
       color: #e2e8ee;
       font-size: 1.05rem;
     }
     .search-panel {
-      max-width: 970px;
+      max-width: 940px;
+      margin-inline: auto;
       padding: 20px;
       color: var(--ink);
       background: var(--white);
+      border: 1px solid rgb(255 255 255 / 70%);
+      border-radius: 12px;
+      box-shadow: 0 16px 42px rgb(0 0 0 / 25%);
       border: 1px solid rgb(255 255 255 / 70%);
       border-radius: var(--radius);
       box-shadow: 0 20px 55px rgb(0 0 0 / 22%);
@@ -830,6 +843,183 @@
     .inventory-card p { margin: 5px 0; color: var(--muted); font-size: .84rem; }
     .inventory-card .inventory-price { color: var(--navy); font-size: 1.08rem; font-weight: 800; }
     .inventory-empty { grid-column: 1 / -1; padding: 30px; color: var(--muted); background: #fff; border: 1px dashed #cbd4dc; border-radius: 10px; text-align: center; }
+    .inventory-app-section { padding-block: 62px; background: #f5f8f6; }
+    .inventory-app-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .inventory-app-top h2 {
+      margin: 0;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      font-weight: 500;
+    }
+    .inventory-local-note { margin: 8px 0 0; color: var(--muted); font-size: .83rem; }
+    .inventory-controls {
+      display: grid;
+      grid-template-columns: minmax(200px, 1fr) repeat(2, minmax(150px, .55fr));
+      gap: 10px;
+      margin: 20px 0 17px;
+    }
+    .inventory-controls input, .inventory-controls select {
+      width: 100%;
+      min-height: 45px;
+      padding: 9px 12px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #d5dde4;
+      border-radius: 8px;
+    }
+    .inventory-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .inventory-pill {
+      padding: 7px 13px;
+      color: #486057;
+      background: #fff;
+      border: 1px solid #dce5df;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .inventory-pill:hover, .inventory-pill[aria-pressed="true"] { color: #fff; background: #438b37; border-color: #438b37; }
+    .inventory-listings-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .app-listing-card {
+      min-width: 0;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #e1e9e3;
+      border-radius: 13px;
+      box-shadow: 0 6px 20px rgb(16 42 67 / 6%);
+    }
+    .app-listing-cover { position: relative; height: 205px; overflow: hidden; background: linear-gradient(145deg, #dce9df, #a9beb0); }
+    .app-listing-cover img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .app-cover-placeholder { display: grid; width: 100%; height: 100%; place-items: center; color: #477052; background: radial-gradient(ellipse at 75% 15%, #d9e8d1, transparent 38%), linear-gradient(145deg, #e8eee8, #cbd9ce); font-size: 2rem; }
+    .app-cover-badge, .app-photo-count, .app-demo-badge { position: absolute; z-index: 1; padding: 5px 9px; color: #fff; background: #16463c; border-radius: 5px; font-size: .7rem; font-weight: 800; }
+    .app-cover-badge { top: 12px; left: 12px; }
+    .app-photo-count { top: 12px; right: 12px; background: rgb(14 35 28 / 82%); }
+    .app-demo-badge { right: 12px; bottom: 12px; color: #29445a; background: #f2e8c5; }
+    .app-listing-body { padding: 16px; }
+    .app-listing-price { margin: 0 0 4px; color: var(--navy); font-size: 1.15rem; font-weight: 850; }
+    .app-listing-body h3 { margin: 0 0 6px; color: #23332d; font-size: .98rem; line-height: 1.4; }
+    .app-listing-location, .app-listing-agent { margin: 4px 0; color: var(--muted); font-size: .79rem; }
+    .app-listing-specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    .app-listing-specs span { padding: 4px 7px; color: #39564a; background: #edf4ee; border-radius: 5px; font-size: .72rem; }
+    .app-listing-utilities { min-height: 24px; color: #52665a; font-size: .76rem; }
+    .app-card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+    .app-card-actions button, .app-card-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 37px;
+      padding: 7px 10px;
+      color: #315a3c;
+      background: #f0f5f0;
+      border: 1px solid #dce8dd;
+      border-radius: 6px;
+      cursor: pointer;
+      font: inherit;
+      font-size: .77rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .app-card-actions .app-details-button { color: #fff; background: #438b37; border-color: #438b37; }
+    .app-card-actions .app-delete-button { color: #a03838; background: #fff6f5; border-color: #f0d7d4; }
+    .storage-warning { margin: 0 0 17px; padding: 12px 14px; color: #485c51; background: #eaf2eb; border-left: 3px solid #78b83f; border-radius: 5px; font-size: .8rem; }
+    .inventory-clear-demo { margin-left: auto; padding: 7px 10px; color: #8d3932; background: transparent; border: 1px solid #e7c9c4; border-radius: 7px; cursor: pointer; font-size: .78rem; font-weight: 700; }
+
+    .post-inventory-dialog, .listing-detail-dialog {
+      width: min(940px, calc(100% - 24px));
+      max-width: 940px;
+      max-height: min(92vh, 960px);
+      padding: 0;
+      overflow: auto;
+      color: var(--ink);
+      background: #fff;
+      border: 0;
+      border-radius: 16px;
+      box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+    }
+    .listing-detail-dialog { width: min(850px, calc(100% - 24px)); max-width: 850px; }
+    .post-inventory-dialog::backdrop, .listing-detail-dialog::backdrop { background: rgb(8 24 19 / 68%); backdrop-filter: blur(3px); }
+    .inventory-dialog-header {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 24px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .inventory-dialog-header h2 { margin: 0; color: var(--navy); font-size: 1.25rem; }
+    .dialog-close { width: 38px; height: 38px; color: #53645b; background: #f1f4f2; border: 0; border-radius: 50%; cursor: pointer; font-size: 1.3rem; }
+    .inventory-form { padding: 20px 24px 24px; }
+    .inventory-form-section { margin: 0 0 18px; padding: 18px; border: 1px solid #e3ebe5; border-radius: 11px; }
+    .inventory-form-section legend { padding: 0 8px; color: var(--navy); font-size: 1rem; font-weight: 800; }
+    .inventory-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .inventory-form-field label, .inventory-label { display: block; margin: 0 0 5px; color: #4d6257; font-size: .78rem; font-weight: 750; }
+    .inventory-form-field input:not([type="checkbox"]):not([type="radio"]), .inventory-form-field select, .inventory-form-field textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 9px 11px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #d5ded8;
+      border-radius: 7px;
+    }
+    .inventory-form-field textarea { min-height: 75px; resize: vertical; }
+    .inventory-field-full { grid-column: 1 / -1; }
+    .inventory-check-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+    .inventory-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: #40554a;
+      font-size: .79rem;
+    }
+    .inventory-check input { width: auto; min-height: auto; flex: 0 0 auto; margin: 3px 0 0; padding: 0; accent-color: #438b37; }
+    .inventory-dropzone {
+      display: grid;
+      min-height: 118px;
+      place-items: center;
+      padding: 16px;
+      color: #486057;
+      background: #f6f9f6;
+      border: 2px dashed #b9cbbd;
+      border-radius: 9px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .inventory-dropzone.is-dragging { background: #e9f4e9; border-color: #438b37; }
+    .inventory-dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .photo-preview-list { display: grid; gap: 9px; margin-top: 12px; }
+    .photo-preview-item { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 9px; border: 1px solid var(--line); border-radius: 8px; }
+    .photo-preview-item img { width: 90px; height: 66px; object-fit: cover; border-radius: 5px; }
+    .photo-preview-item input { width: 100%; min-height: 38px; padding: 7px 9px; border: 1px solid #d5ded8; border-radius: 6px; }
+    .photo-preview-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .photo-preview-actions button { padding: 6px 8px; color: #315a3c; background: #f0f5f0; border: 1px solid #dce8dd; border-radius: 5px; cursor: pointer; font-size: .72rem; }
+    .photo-preview-actions .photo-remove { color: #9c3932; }
+    .inventory-form-footer { display: flex; justify-content: flex-end; gap: 9px; padding-top: 6px; }
+    .detail-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 18px 22px 0; }
+    .detail-gallery img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
+    .detail-gallery figure { margin: 0; }
+    .detail-gallery figcaption { color: var(--muted); font-size: .76rem; }
+    .detail-content { padding: 20px 24px 24px; }
+    .detail-content h2 { margin: 0 0 8px; color: var(--navy); font-size: 1.5rem; }
+    .detail-price { color: #347d36; font-size: 1.3rem; font-weight: 850; }
+    .detail-section { padding: 12px 0; border-top: 1px solid var(--line); }
+    .detail-section h3 { margin: 0 0 8px; color: var(--navy); font-size: .94rem; }
+    .detail-values { display: flex; flex-wrap: wrap; gap: 7px; }
+    .detail-values span { padding: 5px 8px; color: #39564a; background: #edf4ee; border-radius: 5px; font-size: .78rem; }
+    .detail-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .detail-actions a { display: inline-flex; padding: 10px 15px; color: #fff; background: #438b37; border-radius: 7px; font-weight: 750; text-decoration: none; }
+    .detail-actions a:first-child { background: #16463c; }
     .contact-inner {
       display: flex;
       align-items: center;
@@ -882,6 +1072,10 @@
       .portal-card { grid-template-columns: 1fr; }
       .about-layout { grid-template-columns: 1fr; }
       .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inventory-listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inventory-app-top { align-items: flex-start; }
+      .inventory-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .inventory-controls input { grid-column: 1 / -1; }
       .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(220px, .65fr); gap: 25px; }
       .hero-portrait { height: 350px; }
     }
@@ -892,17 +1086,21 @@
       .market-strip-inner span:last-child { display: none; }
       .brand { font-size: .98rem; }
       .brand-mark { width: 35px; height: 35px; }
-      .main-nav { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+      .main-nav { display: grid; width: 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
       .main-nav a { font-size: .7rem; text-align: center; white-space: nowrap; }
-      .nav-contact { justify-content: center; padding: 5px 3px; }
-      .main-nav a[href="#inventory-listings"], .main-nav a[href="#about"] { display: none; }
-      .hero-inner { padding-block: 60px 48px; }
+      .main-nav .nav-post-ad { padding: 7px 3px; white-space: normal; line-height: 1.15; }
+      .main-nav .nav-account { padding: 5px 3px; }
+      .hero { margin: 8px 8px 0; }
+      .hero-inner { padding-block: 42px 32px; }
       .hero-grid { grid-template-columns: 1fr; gap: 24px; }
       .hero-copy-block { order: 1; }
-      .hero-portrait { order: 0; width: min(100%, 300px); height: 320px; justify-self: center; }
-      .hero-copy { font-size: .98rem; }
-      .search-panel { padding: 16px; }
-      .search-fields { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); }
+      .hero-copy { max-width: 500px; margin-block: 13px 18px; font-size: .92rem; }
+      .search-panel { padding: 13px; }
+      .search-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .search-fields .field label { font-size: .72rem; }
+      .search-fields select { min-width: 0; padding: 10px 8px; font-size: .79rem; }
+      .search-fields .button { min-height: 42px; padding-inline: 8px; font-size: .78rem; }
       .section { padding-block: 56px; }
       .section-heading { align-items: start; flex-direction: column; margin-bottom: 22px; }
       .result-count { margin-top: -12px; }
@@ -917,6 +1115,24 @@
       .about-layout { gap: 22px; }
       .about-list { grid-template-columns: 1fr; }
       .inventory-grid { grid-template-columns: 1fr; }
+      .inventory-listings-grid { grid-template-columns: 1fr; }
+      .inventory-app-section { padding-block: 48px; }
+      .inventory-app-top { flex-direction: column; align-items: stretch; }
+      .inventory-app-top > .button { align-self: flex-start; }
+      .inventory-controls { grid-template-columns: 1fr; }
+      .inventory-controls input { grid-column: auto; }
+      .inventory-clear-demo { margin-left: 0; }
+      .inventory-form { padding: 16px; }
+      .inventory-dialog-header { padding: 14px 16px; }
+      .inventory-form-section { padding: 13px; }
+      .inventory-form-grid { grid-template-columns: 1fr; }
+      .inventory-check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .photo-preview-item { grid-template-columns: 68px minmax(0, 1fr); }
+      .photo-preview-item img { width: 68px; height: 55px; }
+      .photo-preview-actions { grid-column: 1 / -1; }
+      .detail-gallery { grid-template-columns: 1fr; padding-inline: 16px; }
+      .detail-gallery img { height: 200px; }
+      .detail-content { padding: 18px 16px; }
       .services-section { padding-block: 55px; }
       .landmarks-section { padding-block: 50px; }
       .landmark-grid { grid-template-columns: 1fr; }
@@ -949,12 +1165,11 @@
         <span class="brand-name">JS Real Estate <span>&amp; Marketing</span></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#listings">Properties</a>
-        <a href="#inventory-listings">Inventory</a>
-        <a href="#about">About us</a>
+        <a href="#inventory-app" data-inventory-tab="Sale">Buy</a>
+        <a href="#inventory-app" data-inventory-tab="Rent">Rent</a>
+        <a href="#projects">Projects</a>
+        <a class="nav-post-ad" href="#inventory-app" data-open-post-ad>+ Add Inventory / Post Ad</a>
         <a class="nav-account" href="#client-portal">Client login</a>
-        <a href="#services">Services</a>
-        <a class="nav-contact" href="#contact">Get in touch</a>
       </nav>
     </div>
   </header>
@@ -965,8 +1180,8 @@
         <div class="hero-grid">
           <div class="hero-copy-block">
             <p class="eyebrow">Your trusted Islamabad property partner</p>
-            <h1 id="hero-title">Find a place to call home in Islamabad.</h1>
-            <p class="hero-copy">Explore carefully selected homes, apartments, and plots across Islamabad's residential CDA sectors and nearby communities.</p>
+            <h1 id="hero-title">Find property for sale and rent in Islamabad.</h1>
+            <p class="hero-copy">Find homes, portions, apartments, and plots in I-14, I-16/3, and Islamabad communities.</p>
           </div>
           <figure class="hero-portrait">
             <img src="assets/junaid-ahmad-burki.png" alt="Junaid Ahmed, CEO of JS Real Estate & Marketing">
@@ -1081,6 +1296,253 @@
         </div>
       </div>
     </section>
+
+    <section class="inventory-app-section" id="inventory-app" aria-labelledby="inventory-app-title">
+      <div class="wrap">
+        <div class="inventory-app-top">
+          <div>
+            <p class="section-kicker">JS Tom Vendor · Islamabad property marketplace</p>
+            <h2 id="inventory-app-title">Inventory Listings</h2>
+            <p class="inventory-local-note">Listings posted here are saved only in this browser and are not shared with other devices.</p>
+          </div>
+          <button class="button button-primary" type="button" data-open-post-ad>+ Add Inventory / Post Ad</button>
+        </div>
+        <p class="storage-warning">Local device storage is enabled. Keep this browser data on this device to retain your listings and photos; clearing site data will remove them.</p>
+        <div class="inventory-controls" role="search">
+          <input id="localInventorySearch" type="search" placeholder="Search title, sector, or nearest landmark" aria-label="Search inventory listings">
+          <select id="localInventorySector" aria-label="Filter by sector">
+            <option value="all">All sectors / areas</option>
+            <option value="I-14">Sector I-14</option>
+            <option value="I-14/1">Sector I-14/1</option>
+            <option value="I-14/4">Sector I-14/4</option>
+            <option value="I-16/3">PHA Apartments I-16/3</option>
+            <option value="I-15">Sector I-15</option>
+            <option value="Faisal Town">Faisal Town</option>
+            <option value="Faisal Hills">Faisal Hills</option>
+            <option value="Blue Area">Blue Area</option>
+            <option value="Top City">Top City</option>
+            <option value="Other">Other areas</option>
+          </select>
+          <select id="localInventoryType" aria-label="Filter by property type">
+            <option value="all">Any property type</option>
+            <option value="House">House</option>
+            <option value="Upper Portion">Upper Portion</option>
+            <option value="Ground Portion">Ground Portion</option>
+            <option value="Basement">Basement</option>
+            <option value="Apartment/Flat">Apartment / Flat</option>
+            <option value="Plot">Plot</option>
+            <option value="Commercial Shop/Office">Commercial Shop / Office</option>
+          </select>
+        </div>
+        <div class="inventory-pills" role="group" aria-label="Quick inventory filters">
+          <button class="inventory-pill" type="button" data-inventory-filter="all" aria-pressed="true">All listings</button>
+          <button class="inventory-pill" type="button" data-inventory-filter="Sale" aria-pressed="false">Buy</button>
+          <button class="inventory-pill" type="button" data-inventory-filter="Rent" aria-pressed="false">Rent</button>
+          <button class="inventory-pill" type="button" data-inventory-filter="Project Unit" aria-pressed="false">Projects</button>
+          <button class="inventory-pill" type="button" data-inventory-filter="House" aria-pressed="false">Houses</button>
+          <button class="inventory-pill" type="button" data-inventory-filter="Apartment/Flat" aria-pressed="false">Apartments</button>
+          <button class="inventory-pill" type="button" data-inventory-filter="Plot" aria-pressed="false">Plots</button>
+          <button class="inventory-clear-demo" id="clearDemoListings" type="button">Clear Demo Data</button>
+        </div>
+        <div class="inventory-listings-grid" id="localInventoryGrid" aria-live="polite">
+          <p class="inventory-empty">Loading inventory from this browser…</p>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="post-inventory-dialog" id="postInventoryDialog" aria-labelledby="postInventoryTitle">
+      <div class="inventory-dialog-header">
+        <h2 id="postInventoryTitle">Post a property listing</h2>
+        <button class="dialog-close" type="button" data-close-post-dialog aria-label="Close listing form">×</button>
+      </div>
+      <form class="inventory-form" id="localPostAdForm">
+        <input type="hidden" id="localListingId">
+        <fieldset class="inventory-form-section">
+          <legend>A. Basic Listing Info</legend>
+          <div class="inventory-form-grid">
+            <div class="inventory-form-field">
+              <label for="localPurpose">Purpose</label>
+              <select id="localPurpose" required>
+                <option value="Sale">Sale (Buy)</option>
+                <option value="Rent">Rent</option>
+                <option value="Project Unit">Project Unit</option>
+              </select>
+            </div>
+            <div class="inventory-form-field">
+              <label for="localPropertyType">Property type</label>
+              <select id="localPropertyType" required>
+                <option>House</option><option>Upper Portion</option><option>Ground Portion</option>
+                <option>Basement</option><option>Apartment/Flat</option><option>Plot</option>
+                <option>Commercial Shop/Office</option>
+              </select>
+            </div>
+            <div class="inventory-form-field inventory-field-full">
+              <label for="localListingTitle">Title / headline</label>
+              <input id="localListingTitle" maxlength="140" required placeholder="e.g. Bright 3-bed upper portion near Rohi Chowk">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localCity">City</label>
+              <input id="localCity" value="Islamabad" required>
+            </div>
+            <div class="inventory-form-field">
+              <label for="localSector">Sector / area</label>
+              <input id="localSector" list="localSectorPresets" value="I-14/4" required placeholder="Choose or enter an area">
+              <datalist id="localSectorPresets">
+                <option value="I-14"></option><option value="I-14/1"></option><option value="I-14/4"></option>
+                <option value="I-16/3 PHA Apartments"></option><option value="I-15"></option><option value="I-16"></option>
+                <option value="Faisal Town"></option><option value="Faisal Town Phase 2"></option><option value="Faisal Hills"></option>
+                <option value="Amin Housing"></option><option value="Top City"></option><option value="Blue Area"></option>
+              </datalist>
+            </div>
+            <div class="inventory-form-field inventory-field-full">
+              <label for="localNearest">Nearest area / landmarks (separate tags with commas)</label>
+              <input id="localNearest" placeholder="Rohi Chowk, PHA Apartments, school, market">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localPrice">Price / demand (PKR)</label>
+              <input id="localPrice" type="number" min="0" step="1" inputmode="numeric" required placeholder="45000">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localDeposit">Security deposit (rent)</label>
+              <input id="localDeposit" type="number" min="0" step="1" inputmode="numeric" placeholder="Optional">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localAdvance">Advance (rent)</label>
+              <input id="localAdvance" type="number" min="0" step="1" inputmode="numeric" placeholder="Optional">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localDealType">Commission / deal type</label>
+              <select id="localDealType"><option>Direct</option><option>Agency</option><option>Shared Inventory</option></select>
+            </div>
+            <div class="inventory-form-field">
+              <label for="localAgent">Agent / contact name</label>
+              <input id="localAgent" list="localAgentPresets" value="Junaid Ahmed" required>
+              <datalist id="localAgentPresets"><option value="Junaid Ahmed"></option><option value="Samira Hameed"></option></datalist>
+            </div>
+            <div class="inventory-form-field">
+              <label for="localPhone">Phone / WhatsApp</label>
+              <input id="localPhone" type="tel" value="03360994036" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="inventory-form-section">
+          <legend>B. Portion &amp; Layout Details</legend>
+          <div class="inventory-form-grid">
+            <div class="inventory-form-field">
+              <label for="localPortionType">Portion type</label>
+              <select id="localPortionType">
+                <option>Full House</option><option>Upper Portion</option><option>Ground Portion</option>
+                <option>Basement</option><option>Independent Unit</option><option>Not Applicable</option>
+              </select>
+            </div>
+            <div class="inventory-form-field">
+              <label for="localBedrooms">Bedrooms</label>
+              <input id="localBedrooms" type="number" min="0" max="30" value="0">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localBathrooms">Bathrooms / washrooms</label>
+              <input id="localBathrooms" type="number" min="0" max="30" value="0">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localKitchens">Kitchens</label>
+              <input id="localKitchens" type="number" min="0" max="10" value="1">
+            </div>
+            <div class="inventory-form-field">
+              <label for="localKitchenStyle">Kitchen style</label>
+              <select id="localKitchenStyle"><option>Closed</option><option>Open</option></select>
+            </div>
+            <div class="inventory-form-field">
+              <label for="localParkingCapacity">Parking capacity / details</label>
+              <input id="localParkingCapacity" placeholder="e.g. 1 car · porch / dedicated slot">
+            </div>
+            <div class="inventory-form-field inventory-field-full">
+              <span class="inventory-label">Additional layout / parking</span>
+              <div class="inventory-check-grid">
+                <label class="inventory-check"><input type="checkbox" name="layoutFeatures" value="Independent Gate"> Independent gate</label>
+                <label class="inventory-check"><input type="checkbox" name="layoutFeatures" value="Separate Meter"> Separate meter</label>
+                <label class="inventory-check"><input type="checkbox" name="layoutFeatures" value="TV Lounge"> TV lounge</label>
+                <label class="inventory-check"><input type="checkbox" name="layoutFeatures" value="Drawing Room"> Drawing room</label>
+                <label class="inventory-check"><input type="checkbox" name="layoutFeatures" value="Servant Quarter"> Servant quarter</label>
+                <label class="inventory-check"><input type="checkbox" name="layoutFeatures" value="Store Room"> Store room</label>
+                <label class="inventory-check"><input type="checkbox" name="layoutFeatures" value="Car Parking"> Car parking available</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="inventory-form-section">
+          <legend>C. Utilities &amp; Water Situation</legend>
+          <div class="inventory-form-grid">
+            <div class="inventory-form-field inventory-field-full">
+              <label for="localGas">Gas meter status</label>
+              <select id="localGas">
+                <option>Not specified</option><option>Installed (Active)</option><option>Applied / Pending</option>
+                <option>Not Installed</option><option>Cylinder / LPG</option>
+              </select>
+            </div>
+            <div class="inventory-form-field inventory-field-full">
+              <span class="inventory-label">Water supply (select all that apply)</span>
+              <div class="inventory-check-grid">
+                <label class="inventory-check"><input type="checkbox" name="waterSupply" value="Boring / Borewell"> Boring / Borewell</label>
+                <label class="inventory-check"><input type="checkbox" name="waterSupply" value="CDA Water Supply"> CDA Water Supply</label>
+                <label class="inventory-check"><input type="checkbox" name="waterSupply" value="CDA Water Tanker"> CDA Water Tanker</label>
+                <label class="inventory-check"><input type="checkbox" name="waterSupply" value="Private Water Tanker"> Private Water Tanker</label>
+                <label class="inventory-check"><input type="checkbox" name="waterSupply" value="Filter Plant Nearby"> Filter Plant Nearby</label>
+              </div>
+            </div>
+            <div class="inventory-form-field inventory-field-full">
+              <span class="inventory-label">Electricity &amp; backup</span>
+              <div class="inventory-check-grid">
+                <label class="inventory-check"><input type="checkbox" name="powerFeatures" value="WAPDA / IESCO Meter"> WAPDA / IESCO meter</label>
+                <label class="inventory-check"><input type="checkbox" name="powerFeatures" value="UPS Wiring"> UPS wiring</label>
+                <label class="inventory-check"><input type="checkbox" name="powerFeatures" value="Solar Ready"> Solar ready</label>
+                <label class="inventory-check"><input type="checkbox" name="powerFeatures" value="Generator Backup"> Generator backup</label>
+                <label class="inventory-check"><input type="checkbox" name="powerFeatures" value="Inverter AC Wiring"> Inverter AC wiring</label>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="inventory-form-section">
+          <legend>D. Extra Amenities &amp; Features</legend>
+          <div class="inventory-check-grid">
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Tiled / Marble Flooring"> Tiled / marble flooring</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Furnished"> Furnished</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Semi-Furnished"> Semi-furnished</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Balcony / Terrace"> Balcony / terrace</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Security / CCTV"> Security / CCTV</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Corner Plot"> Corner plot</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Park Facing"> Park facing</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Main Boulevard"> Main boulevard</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="Mosque Nearby"> Mosque nearby</label>
+            <label class="inventory-check"><input type="checkbox" name="amenities" value="School / Market Nearby"> School / market nearby</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="inventory-form-section">
+          <legend>E. Photos &amp; Media</legend>
+          <label class="inventory-dropzone" id="localPhotoDropzone" for="localPhotos">
+            <span>Drop JPG, PNG, or WEBP photos here, or tap to browse.<br><small>Up to 8 photos, maximum 5 MB each. Photos stay on this device.</small></span>
+            <input id="localPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          </label>
+          <div class="photo-preview-list" id="localPhotoPreviews" aria-live="polite"></div>
+        </fieldset>
+        <div class="inventory-form-footer">
+          <button class="button button-quiet" type="button" data-close-post-dialog>Cancel</button>
+          <button class="button button-primary" id="saveLocalListing" type="submit">Save Listing</button>
+        </div>
+        <p class="inventory-local-note" id="localInventoryStatus" role="status" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <dialog class="listing-detail-dialog" id="listingDetailDialog" aria-label="Property listing details">
+      <div class="inventory-dialog-header">
+        <h2>Property details</h2>
+        <button class="dialog-close" type="button" data-close-detail-dialog aria-label="Close property details">×</button>
+      </div>
+      <div id="listingDetailContent"></div>
+    </dialog>
 
     <section class="landmarks-section" aria-labelledby="landmarks-title">
       <div class="wrap">
@@ -1338,7 +1800,7 @@
       <div class="property-grid" id="propertyGrid" aria-live="polite"></div>
     </section>
 
-    <section class="section wrap" id="inventory-listings" aria-labelledby="inventory-title">
+    <section class="section wrap" id="inventory-listings" aria-labelledby="inventory-title" hidden>
       <div class="section-heading">
         <div>
           <p class="section-kicker">Latest inventory</p>
@@ -2025,5 +2487,6 @@
     renderProperties(properties);
     initializeClientPortal();
   </script>
+  <script src="inventory.js"></script>
 </body>
 </html>
