@@ -12,13 +12,13 @@
   <style>
     :root {
       color-scheme: light;
-      --navy: #102a43;
-      --navy-deep: #0a1c2c;
-      --gold: #d7ad55;
-      --gold-dark: #a87920;
+      --navy: #16463c;
+      --navy-deep: #0e332c;
+      --gold: #78b83f;
+      --gold-dark: #43853a;
       --ink: #1d2935;
       --muted: #647383;
-      --paper: #f5f6f7;
+      --paper: #f5f8f6;
       --white: #fff;
       --line: #e3e8ec;
       --green: #17834e;
@@ -43,9 +43,9 @@
       position: sticky;
       z-index: 10;
       top: 0;
-      color: var(--white);
-      background: rgb(10 28 44 / 96%);
-      border-bottom: 1px solid rgb(255 255 255 / 10%);
+      color: var(--navy);
+      background: rgb(255 255 255 / 97%);
+      border-bottom: 1px solid #e6ece8;
       backdrop-filter: blur(14px);
     }
     .header-inner {
@@ -59,7 +59,7 @@
       display: inline-flex;
       align-items: center;
       gap: 11px;
-      color: var(--white);
+      color: var(--navy);
       text-decoration: none;
       font-family: "Montserrat", "Segoe UI", sans-serif;
       font-size: 1.08rem;
@@ -72,7 +72,7 @@
       width: 39px;
       height: 39px;
       place-items: center;
-      color: var(--navy-deep);
+      color: #fff;
       background: var(--gold);
       border-radius: 11px 11px 11px 3px;
       font-family: Georgia, "Times New Roman", serif;
@@ -90,22 +90,22 @@
     }
     .main-nav { display: flex; align-items: center; gap: 30px; }
     .main-nav a {
-      color: #e6edf2;
+      color: #344a43;
       text-decoration: none;
       font-size: .92rem;
       transition: color .2s ease;
     }
-    .main-nav a:hover, .main-nav a:focus-visible { color: var(--gold); }
+    .main-nav a:hover, .main-nav a:focus-visible { color: var(--gold-dark); }
     .nav-contact {
       padding: 9px 16px;
-      border: 1px solid rgb(215 173 85 / 65%);
+      border: 1px solid #cfe0d4;
       border-radius: 999px;
     }
     .nav-account { padding: 9px 14px; color: var(--gold) !important; }
 
     .market-strip {
       color: #dce5eb;
-      background: #071521;
+      background: #123b33;
       border-bottom: 1px solid rgb(255 255 255 / 8%);
       font-size: .76rem;
     }
@@ -116,14 +116,14 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .market-strip strong { color: var(--gold); }
+    .market-strip strong { color: #a8df77; }
 
     .hero {
       position: relative;
       overflow: hidden;
       color: var(--white);
       background:
-        linear-gradient(90deg, rgb(8 25 41 / 96%) 0%, rgb(8 25 41 / 84%) 50%, rgb(8 25 41 / 42%) 100%),
+        linear-gradient(90deg, rgb(8 38 32 / 96%) 0%, rgb(8 38 32 / 84%) 50%, rgb(8 38 32 / 42%) 100%),
         url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 55% / cover no-repeat;
     }
     .hero-inner { position: relative; z-index: 1; padding-block: clamp(48px, 6vw, 78px) 60px; }
@@ -150,7 +150,7 @@
     .hero-portrait::after {
       position: absolute;
       inset: 45% 0 0;
-      background: linear-gradient(0deg, rgb(8 25 41 / 78%), transparent);
+      background: linear-gradient(0deg, rgb(8 38 32 / 78%), transparent);
       content: "";
       pointer-events: none;
     }
@@ -181,7 +181,7 @@
       align-items: center;
       gap: 9px;
       margin: 0 0 18px;
-      color: #f0d99f;
+      color: #d1f1b1;
       font-size: .78rem;
       font-weight: 700;
       letter-spacing: .14em;
@@ -191,9 +191,9 @@
     .hero h1 {
       max-width: 720px;
       margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Montserrat", "Segoe UI", sans-serif;
       font-size: clamp(2.5rem, 6vw, 4.65rem);
-      font-weight: 500;
+      font-weight: 800;
       letter-spacing: -.035em;
       line-height: 1.08;
     }
@@ -213,6 +213,29 @@
       box-shadow: 0 20px 55px rgb(0 0 0 / 22%);
     }
     .search-heading { margin: 0 0 13px; font-size: .9rem; font-weight: 700; }
+    .search-tabs {
+      display: flex;
+      gap: 7px;
+      margin: 0 0 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e6ece8;
+    }
+    .search-tab {
+      min-width: 82px;
+      padding: 8px 14px;
+      color: #53645b;
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: .87rem;
+      font-weight: 750;
+    }
+    .search-tab:hover { background: #f0f6ee; }
+    .search-tab.is-active {
+      color: #fff;
+      background: #438b37;
+    }
     .search-fields {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto;
@@ -250,8 +273,8 @@
       transition: transform .18s ease, background-color .18s ease;
     }
     .button:hover { transform: translateY(-1px); }
-    .button-primary { color: var(--navy-deep); background: var(--gold); }
-    .button-primary:hover { background: #e4bd69; }
+    .button-primary { color: #fff; background: #438b37; }
+    .button-primary:hover { background: #36762d; }
     .button-quiet { color: var(--muted); background: #eef1f3; }
     .button-quiet:hover { background: #e3e8ec; }
 
@@ -269,7 +292,7 @@
       width: 21px;
       height: 21px;
       place-items: center;
-      color: var(--navy-deep);
+      color: #fff;
       background: var(--gold);
       border-radius: 50%;
       font-size: .72rem;
@@ -432,7 +455,7 @@
       text-transform: uppercase;
       z-index: 1;
     }
-    .badge-sale { color: var(--navy-deep); background: var(--gold); }
+    .badge-sale { color: #fff; background: #438b37; }
     .property-content { display: flex; flex-direction: column; min-height: 245px; padding: 19px; }
     .price { margin: 0 0 5px; color: var(--navy); font-size: 1.18rem; font-weight: 800; }
     .property-content h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
@@ -440,7 +463,7 @@
     .sector-map-link {
       align-self: flex-start;
       margin: -5px 0 14px;
-      color: #23618a;
+      color: #33734a;
       font-size: .82rem;
       font-weight: 700;
       text-decoration: underline;
@@ -535,12 +558,12 @@
       margin-top: 12px;
       padding: 0 17px;
       color: var(--white);
-      background: var(--navy);
+      background: #438b37;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 700;
     }
-    .map-link:hover { background: #1b4364; }
+    .map-link:hover { background: #36762d; }
     .map-disclaimer { margin-top: 16px !important; font-size: .79rem; }
 
     .projects-section { padding-block: 70px; background: #f5f6f7; }
@@ -579,7 +602,7 @@
       display: inline-flex;
       padding: 9px 13px;
       color: var(--white);
-      background: var(--navy);
+      background: #16463c;
       border-radius: 7px;
       text-decoration: none;
       font-size: .85rem;
@@ -952,6 +975,11 @@
         </div>
         <form class="search-panel" id="propertySearch">
           <p class="search-heading">Find a property that fits</p>
+          <div class="search-tabs" role="group" aria-label="Quick property search">
+            <button type="button" class="search-tab is-active" data-search-purpose="Sale" aria-pressed="true">Buy</button>
+            <button type="button" class="search-tab" data-search-purpose="Rent" aria-pressed="false">Rent</button>
+            <button type="button" class="search-tab" data-search-target="projects">Projects</button>
+          </div>
           <div class="search-fields">
             <div class="field">
               <label for="purposeFilter">I want to</label>
@@ -1957,6 +1985,22 @@
       renderProperties(filtered);
     }
 
+    document.querySelectorAll("[data-search-purpose]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.getElementById("purposeFilter").value = tab.dataset.searchPurpose;
+        document.querySelectorAll("[data-search-purpose]").forEach((item) => {
+          const selected = item === tab;
+          item.classList.toggle("is-active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        searchForm.requestSubmit();
+      });
+    });
+
+    document.querySelector("[data-search-target='projects']").addEventListener("click", () => {
+      document.getElementById("projects").scrollIntoView({ behavior: "smooth" });
+    });
+
     searchForm.addEventListener("submit", (event) => {
       event.preventDefault();
       filterProperties();
@@ -1965,6 +2009,11 @@
 
     searchForm.addEventListener("reset", () => {
       requestAnimationFrame(() => {
+        document.querySelectorAll("[data-search-purpose]").forEach((item) => {
+          const selected = item.dataset.searchPurpose === "Sale";
+          item.classList.toggle("is-active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
         mapSectorFilter.value = "all";
         updateSectorMap("all");
         renderProperties(properties);
