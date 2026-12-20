@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#102a43">
   <meta name="description" content="Find verified homes, apartments, and plots for rent or sale across Islamabad's CDA sectors with JS Real Estate & Marketing.">
   <title>JS Real Estate &amp; Marketing | Islamabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -29,7 +32,7 @@
       margin: 0;
       color: var(--ink);
       background: var(--paper);
-      font: 16px/1.6 "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font: 16px/1.6 "Montserrat", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; }
@@ -58,9 +61,10 @@
       gap: 11px;
       color: var(--white);
       text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 750;
-      letter-spacing: .01em;
+      font-family: "Montserrat", "Segoe UI", sans-serif;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: -.025em;
       white-space: nowrap;
     }
     .brand-mark {
@@ -76,7 +80,8 @@
       font-weight: 700;
       letter-spacing: -.06em;
     }
-    .brand-name > span { color: var(--gold); }
+    .brand-name { text-shadow: 0 1px 14px rgb(255 255 255 / 8%); }
+    .brand-name > span { color: var(--gold); font-weight: 900; }
 
     .header-actions {
       display: flex;
@@ -121,7 +126,56 @@
         linear-gradient(90deg, rgb(8 25 41 / 96%) 0%, rgb(8 25 41 / 84%) 50%, rgb(8 25 41 / 42%) 100%),
         url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85") center 55% / cover no-repeat;
     }
-    .hero-inner { position: relative; z-index: 1; padding-block: clamp(68px, 9vw, 118px) 70px; }
+    .hero-inner { position: relative; z-index: 1; padding-block: clamp(48px, 6vw, 78px) 60px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr);
+      align-items: center;
+      gap: clamp(28px, 5vw, 72px);
+      margin-bottom: 32px;
+    }
+    .hero-copy-block { max-width: 700px; }
+    .hero-portrait {
+      position: relative;
+      width: min(100%, 390px);
+      height: clamp(320px, 36vw, 470px);
+      justify-self: end;
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #6d8191, #1f3b50);
+      border: 1px solid rgb(255 255 255 / 35%);
+      border-radius: 190px 190px 16px 16px;
+      box-shadow: 0 28px 65px rgb(0 0 0 / 35%);
+    }
+    .hero-portrait::after {
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(0deg, rgb(8 25 41 / 78%), transparent);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-portrait img {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 145%;
+      display: block;
+      object-fit: cover;
+      object-position: center 50%;
+    }
+    .hero-portrait figcaption {
+      position: absolute;
+      z-index: 1;
+      right: 20px;
+      bottom: 17px;
+      left: 20px;
+      color: #fff;
+      font-size: .86rem;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 1px 8px rgb(0 0 0 / 50%);
+    }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -220,6 +274,53 @@
       border-radius: 50%;
       font-size: .72rem;
       font-weight: 900;
+    }
+
+    .landmarks-section { padding-block: 66px; background: #fff; }
+    .landmark-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .landmark-card {
+      position: relative;
+      min-height: 280px;
+      overflow: hidden;
+      background: #d9e0e5;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgb(16 42 67 / 11%);
+      isolation: isolate;
+    }
+    .landmark-card img {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      color: transparent;
+      font-size: 0;
+      transition: transform .35s ease;
+    }
+    .landmark-card:hover img { transform: scale(1.04); }
+    .landmark-card::after {
+      position: absolute;
+      z-index: -1;
+      inset: 30% 0 0;
+      background: linear-gradient(0deg, rgb(7 21 33 / 90%), transparent);
+      content: "";
+    }
+    .landmark-copy { position: absolute; right: 18px; bottom: 17px; left: 18px; color: #fff; }
+    .landmark-copy h3 { margin: 0 0 3px; font-size: 1.2rem; }
+    .landmark-copy p { margin: 0; color: #e4ebf0; font-size: .84rem; }
+    .landmark-link { position: absolute; inset: 0; z-index: 1; }
+    .landmark-fallback {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: rgb(255 255 255 / 82%);
+      background: radial-gradient(ellipse at 70% 20%, rgb(215 173 85 / 40%), transparent 34%), linear-gradient(145deg, #60798b, #243e52);
+      font: 500 1.7rem Georgia, "Times New Roman", serif;
+      text-align: center;
     }
 
     .section { padding-block: 78px; }
@@ -615,6 +716,7 @@
       box-shadow: 0 18px 45px rgb(16 42 67 / 8%);
     }
     .ceo-photo {
+      position: relative;
       min-height: 280px;
       display: grid;
       place-items: center;
@@ -625,12 +727,14 @@
         linear-gradient(145deg, #6d8191, #1f3b50);
     }
     .ceo-photo img {
+      position: absolute;
+      bottom: 0;
+      left: 0;
       width: 100%;
-      height: 100%;
-      min-height: 280px;
+      height: 145%;
       display: block;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 50%;
     }
     .ceo-photo .portrait-placeholder {
       display: grid;
@@ -755,6 +859,8 @@
       .portal-card { grid-template-columns: 1fr; }
       .about-layout { grid-template-columns: 1fr; }
       .inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(220px, .65fr); gap: 25px; }
+      .hero-portrait { height: 350px; }
     }
     @media (max-width: 600px) {
       .wrap { width: min(100% - 30px, 1160px); }
@@ -763,10 +869,14 @@
       .market-strip-inner span:last-child { display: none; }
       .brand { font-size: .98rem; }
       .brand-mark { width: 35px; height: 35px; }
-      .main-nav { width: 100%; justify-content: space-between; gap: 10px; }
-      .main-nav a { font-size: .82rem; }
-      .nav-contact { padding: 5px 10px; }
+      .main-nav { display: grid; width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+      .main-nav a { font-size: .7rem; text-align: center; white-space: nowrap; }
+      .nav-contact { justify-content: center; padding: 5px 3px; }
+      .main-nav a[href="#inventory-listings"], .main-nav a[href="#about"] { display: none; }
       .hero-inner { padding-block: 60px 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero-copy-block { order: 1; }
+      .hero-portrait { order: 0; width: min(100%, 300px); height: 320px; justify-self: center; }
       .hero-copy { font-size: .98rem; }
       .search-panel { padding: 16px; }
       .search-fields { grid-template-columns: 1fr; }
@@ -785,10 +895,13 @@
       .about-list { grid-template-columns: 1fr; }
       .inventory-grid { grid-template-columns: 1fr; }
       .services-section { padding-block: 55px; }
+      .landmarks-section { padding-block: 50px; }
+      .landmark-grid { grid-template-columns: 1fr; }
+      .landmark-card { min-height: 250px; }
       .contact-inner { align-items: flex-start; flex-direction: column; }
       .contact-cta { text-align: left; }
       .ceo-card { grid-template-columns: 1fr; }
-      .ceo-photo { min-height: 220px; }
+      .ceo-photo { height: 270px; min-height: 270px; }
       .ceo-copy { padding: 28px 24px; }
       .footer-inner { flex-direction: column; gap: 3px; }
       .floating-whatsapp { right: 14px; bottom: 14px; padding: 12px; }
@@ -826,9 +939,17 @@
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
-        <p class="eyebrow">Your trusted Islamabad property partner</p>
-        <h1 id="hero-title">Find a place to call home in Islamabad.</h1>
-        <p class="hero-copy">Explore carefully selected homes, apartments, and plots across Islamabad's residential CDA sectors and nearby communities.</p>
+        <div class="hero-grid">
+          <div class="hero-copy-block">
+            <p class="eyebrow">Your trusted Islamabad property partner</p>
+            <h1 id="hero-title">Find a place to call home in Islamabad.</h1>
+            <p class="hero-copy">Explore carefully selected homes, apartments, and plots across Islamabad's residential CDA sectors and nearby communities.</p>
+          </div>
+          <figure class="hero-portrait">
+            <img src="assets/junaid-ahmad-burki.png" alt="Junaid Ahmed, CEO of JS Real Estate & Marketing">
+            <figcaption>Junaid Ahmed · CEO</figcaption>
+          </figure>
+        </div>
         <form class="search-panel" id="propertySearch">
           <p class="search-heading">Find a property that fits</p>
           <div class="search-fields">
@@ -929,6 +1050,38 @@
           <span><b class="trust-mark" aria-hidden="true">✓</b> Local sector expertise</span>
           <span><b class="trust-mark" aria-hidden="true">✓</b> Personal viewing support</span>
           <span><b class="trust-mark" aria-hidden="true">✓</b> Tenancy documentation</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="landmarks-section" aria-labelledby="landmarks-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Discover the capital</p>
+            <h2 id="landmarks-title">Around Islamabad.</h2>
+            <p>Explore well-known destinations and business districts around the city.</p>
+          </div>
+        </div>
+        <div class="landmark-grid">
+          <article class="landmark-card">
+            <span class="landmark-fallback" aria-hidden="true">Faisal Mosque</span>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Faisal_Mosque,_Islamabad.jpg?width=900" alt="Faisal Mosque in Islamabad" loading="lazy">
+            <div class="landmark-copy"><h3>Faisal Mosque</h3><p>Islamabad landmark</p></div>
+            <a class="landmark-link" href="https://www.google.com/maps/search/?api=1&query=Faisal+Mosque+Islamabad" target="_blank" rel="noopener noreferrer" aria-label="View Faisal Mosque in Google Maps"></a>
+          </article>
+          <article class="landmark-card">
+            <span class="landmark-fallback" aria-hidden="true">Centaurus Mall</span>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Centaurus_Mall,_Islamabad.jpg?width=900" alt="Centaurus Mall in Islamabad" loading="lazy">
+            <div class="landmark-copy"><h3>Centaurus Mall</h3><p>Shopping and business district</p></div>
+            <a class="landmark-link" href="https://www.google.com/maps/search/?api=1&query=Centaurus+Mall+Islamabad" target="_blank" rel="noopener noreferrer" aria-label="View Centaurus Mall in Google Maps"></a>
+          </article>
+          <article class="landmark-card">
+            <span class="landmark-fallback" aria-hidden="true">Blue Area</span>
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Blue_Area,_Islamabad.jpg?width=900" alt="Blue Area commercial district in Islamabad" loading="lazy">
+            <div class="landmark-copy"><h3>New Blue Area</h3><p>Commercial and high-rise zone</p></div>
+            <a class="landmark-link" href="https://www.google.com/maps/search/?api=1&query=New+Blue+Area+Islamabad" target="_blank" rel="noopener noreferrer" aria-label="View New Blue Area in Google Maps"></a>
+          </article>
         </div>
       </div>
     </section>
@@ -1202,12 +1355,12 @@
       <div class="wrap">
         <div class="ceo-card">
           <div class="ceo-photo" role="img" aria-label="CEO profile photo">
-            <img src="assets/junaid-ahmad-burki.png" alt="Junaid Ahmad Burki, CEO of JS Real Estate & Marketing">
+            <img src="assets/junaid-ahmad-burki.png" alt="Junaid Ahmed, CEO of JS Real Estate & Marketing">
           </div>
           <div class="ceo-copy">
             <p class="section-kicker">Meet the owner</p>
             <h2 id="ceo-title">Trusted guidance, personal service.</h2>
-            <p class="ceo-name">Junaid Ahmad Burki · CEO, JS Real Estate &amp; Marketing</p>
+            <p class="ceo-name">Junaid Ahmed · CEO, JS Real Estate &amp; Marketing</p>
             <p>Local market knowledge for buyers, tenants, landlords, and investors across Islamabad's major CDA sectors.</p>
           </div>
         </div>
@@ -1354,6 +1507,12 @@
       portalStatus.textContent = message;
       portalStatus.dataset.kind = kind;
     }
+
+    document.querySelectorAll(".landmark-card img").forEach((image) => {
+      image.addEventListener("error", () => {
+        image.hidden = true;
+      }, { once: true });
+    });
 
     function setAuthMode(mode) {
       document.getElementById("signupForm").hidden = mode !== "signup";
